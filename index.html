@@ -47,7 +47,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;f
 #ld.off{opacity:0;pointer-events:none}#ld h1{font-size:40px;margin:0;color:#b8f56d;letter-spacing:3px;text-shadow:0 3px 0 #2d6a22,0 6px 0 #1b3a1c;animation:bob 2s ease-in-out infinite}
 .lb{width:180px;height:14px;padding:2px;background:#0a1a2a;border:2px solid #9be15d}.lb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#b6f26a 0 4px,#7bc943 4px 8px);animation:ldb 1.2s steps(12) infinite}
 #ld small{opacity:.7;letter-spacing:2px}@keyframes ldb{to{width:100%}}
-#menu{overflow:auto}
+#menu{overflow:auto;justify-content:flex-start;padding:12px 0}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
 #mc{font:bold 22px "Courier New",monospace;color:#ffe27a;text-shadow:2px 2px #000;background:#0a1a2acc;border:3px solid #ffe27a;padding:6px 18px}
 #mt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .tb{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:6px 7px;font:bold 12px "Courier New",monospace;color:#e8f5d0;background:#1d3047;border:3px solid #9fc3e8;box-shadow:0 3px 0 #0a1420}.tb span{font-size:26px}.tb.on{background:#4a9a3c;border-color:#ffe27a}
@@ -145,7 +145,7 @@ function mkEnts(){ents=[];const K=Math.max(1,W/320),L=S.lvl,A=(k,n,f)=>{for(let 
  if(L>=20)A('owl',1,()=>({y:30+Math.random()*GY*.25,v:8}));
  if(L>=23)A('fox',1,()=>({v:(Math.random()<.5?-1:1)*12}))}
 const MSG={2:'Virágok bújnak elő',3:'Gombák, páfrányok és hangyák',4:'Bokrok és sűrűbb fű',5:'Giliszták a talajban',6:'Magas virágok nyílnak',7:'Bogarak ásnak a gyökerek közt',8:'A fa szinte kifejlett!',9:'A fa kifejlett – a biom fejlődik: tó és pillangók',10:'Madarak érkeztek',11:'Szentjánosbogarak az éjszakában',12:'Erdőszél nő a láthatáron',13:'Teljes biom – gyönyörű!',14:'Nyulak költöztek az erdőbe',15:'Békák a tó partján',16:'Méhek dongják a virágokat',18:'Szarvas jelent meg a tisztáson',20:'Bagoly vadászik éjszaka',23:'Róka settenkedik a bokrok közt',30:'A fa ősfává érik'};
-const VER='2026.11.19';
+const VER='2026.12.03';
 let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),Math.max(2800,s.length*55))}
 function sparkle(x,y,n,c){for(let i=0;i<n;i++)parts.push({k:'z',x:x+(Math.random()-.5)*30,y:y-Math.random()*40,vx:(Math.random()-.5)*20,vy:-10-Math.random()*20,l:1.2,c})}
 function gain(a){if(!S.pl)return;a*=(.3+.7*S.hp/100)*gmul();S.trees.forEach(t=>{if(t.g<1)t.g=Math.min(1,t.g+a*.0035)});S.xp+=a;if(Math.random()<.4)sparkle(CX,GY-8,1,'#b6ff6b');
