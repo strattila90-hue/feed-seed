@@ -145,7 +145,7 @@ function mkEnts(){ents=[];const K=Math.max(1,W/320),L=S.lvl,A=(k,n,f)=>{for(let 
  if(L>=20)A('owl',1,()=>({y:30+Math.random()*GY*.25,v:8}));
  if(L>=23)A('fox',1,()=>({v:(Math.random()<.5?-1:1)*12}))}
 const MSG={2:'Virágok bújnak elő',3:'Gombák, páfrányok és hangyák',4:'Bokrok és sűrűbb fű',5:'Giliszták a talajban',6:'Magas virágok nyílnak',7:'Bogarak ásnak a gyökerek közt',8:'A fa szinte kifejlett!',9:'A fa kifejlett – a biom fejlődik: tó és pillangók',10:'Madarak érkeztek',11:'Szentjánosbogarak az éjszakában',12:'Erdőszél nő a láthatáron',13:'Teljes biom – gyönyörű!',14:'Nyulak költöztek az erdőbe',15:'Békák a tó partján',16:'Méhek dongják a virágokat',18:'Szarvas jelent meg a tisztáson',20:'Bagoly vadászik éjszaka',23:'Róka settenkedik a bokrok közt',30:'A fa ősfává érik'};
-const VER='2026.12.03';
+const VER='2026.12.03.2';
 let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),Math.max(2800,s.length*55))}
 function sparkle(x,y,n,c){for(let i=0;i<n;i++)parts.push({k:'z',x:x+(Math.random()-.5)*30,y:y-Math.random()*40,vx:(Math.random()-.5)*20,vy:-10-Math.random()*20,l:1.2,c})}
 function gain(a){if(!S.pl)return;a*=(.3+.7*S.hp/100)*gmul();S.trees.forEach(t=>{if(t.g<1)t.g=Math.min(1,t.g+a*.0035)});S.xp+=a;if(Math.random()<.4)sparkle(CX,GY-8,1,'#b6ff6b');
@@ -1003,7 +1003,7 @@ const pup=e=>{if(!ptr||e.pointerId!=ptr.id)return;if(ptr.pan)camV=ptr.v*60;else 
 cv.addEventListener('pointerup',pup);cv.addEventListener('lostpointercapture',pup);addEventListener('blur',()=>{ptr=null});cv.addEventListener('pointercancel',pup);
 document.addEventListener('contextmenu',e=>e.preventDefault());
 // ---- zene (generatív, WebAudio) ----
-let AC,mg,bus,nb,rvb,mus=+(localStorage.getItem('fs_mus2')??5),muted=mus==6,nt=0,bi=0;
+let AC,mg,bus,nb,rvb,mus=(m=>m>=0&&m<=6&&m%1==0?m:5)(+(localStorage.getItem('fs_mus2')??5)),muted=mus==6,nt=0,bi=0;
 const MUSN=['Nyugodt','Lo-fi','Gitár','Természet','Zongora','Chill','Ki'],TODN=['Auto','Reggel','Dél','Alkony','Éjjel'],mtof=m=>440*2**((m-69)/12),
  CH=[[45,57,60,64,67,71],[41,53,57,60,64,67],[48,55,60,64,67,71],[43,55,59,62,66,69]],CHL=[[45,57,60,64,67],[41,53,57,60,64],[36,55,60,64,67],[43,55,59,62,65]],PE=[69,72,74,76,79,81,84];
 function note(m,t,d,ty,g,a,lpf){const o=AC.createOscillator(),v=AC.createGain();o.type=ty;o.frequency.value=mtof(m);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0001,t+d);let n=o;
